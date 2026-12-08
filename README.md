@@ -2,8 +2,9 @@
 
 <p align="center">
   <strong>Talk in another voice, live, on any call.</strong><br>
-  A macOS menu bar app that converts your microphone in real time with RVC voice models<br>
-  and hands the result to Meet, Slack, Zoom, WhatsApp or anything else as a virtual microphone.
+  A free, open source real-time voice changer for macOS: a menu bar app that converts your<br>
+  microphone with RVC voice models and hands the result to Meet, Slack, Zoom, WhatsApp<br>
+  or anything else as a virtual microphone.
 </p>
 
 <p align="center">
