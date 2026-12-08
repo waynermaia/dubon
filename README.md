@@ -79,6 +79,12 @@ Then open **Dubon** from Applications. The first time, macOS asks whether Dubon 
 microphone: allow it. The first start also takes a few minutes while the converter downloads
 its base weights; the menu shows "Starting the voice converter…" meanwhile.
 
+### Let an AI agent do it
+
+Using Claude Code, Codex or another coding agent? Point it at [AGENTS.md](AGENTS.md): it has the
+whole procedure with checks, a worked example for adding voices and a troubleshooting table. You
+still type your password, allow the microphone and bring the voice files.
+
 ### Add a voice
 
 Dubon lists every model loaded in the converter. Add yours with:
@@ -86,6 +92,18 @@ Dubon lists every model loaded in the converter. Add yours with:
 ```sh
 scripts/add-voice.py ~/Downloads/my-voice.pth --index ~/Downloads/my-voice.index --name "My voice"
 ```
+
+Add as many as you like. A common habit is to keep two models of the same voice and pick by ear:
+
+```sh
+scripts/add-voice.py ~/Downloads/narrator.pth --index ~/Downloads/narrator.index --name "Narrator"
+scripts/add-voice.py ~/Downloads/narrator-v2.pth --name "Narrator (alt)"
+scripts/add-voice.py ~/Downloads/singer.pth --index ~/Downloads/singer.index --name "Singer"
+```
+
+`--index` is optional: it makes the result closer to the target voice, but a very large index
+makes switching to that voice slower. Dubon ships no voices; see [Responsible use](#responsible-use)
+for which ones to add.
 
 > [!WARNING]
 > A `.pth` model is a Python pickle and can run code when it is loaded. Only add models you trust.

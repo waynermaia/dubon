@@ -6,6 +6,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md`: a step-by-step setup guide for AI coding agents, with a worked example for adding voices.
+
 ## [0.1.0] - 2026-12-08
 
 First public release.
