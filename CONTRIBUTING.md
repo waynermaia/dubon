@@ -24,8 +24,8 @@ approach before you spend time on it.
 | `engine/` | Live pipeline, watchdog, local HTTP API | Python 3, standard library only |
 | `audio/` | `dubon-audio`: capture and playback by device name | Swift (CoreAudio) |
 | `driver/` | "Dubon Microphone" AudioServerPlugIn | C++17 on libASPL |
-| `scripts/` | Build, install, converter setup, add a voice | zsh, Python |
-| `docs/` | The website (GitHub Pages) | HTML |
+| `scripts/` | Build, install, converter setup, add a voice, site animations | zsh, Python |
+| `docs/` | The website (GitHub Pages). Its animations are Lottie files written by `scripts/make-site-animations.py`; edit the script, not the JSON | HTML |
 | `third_party/libASPL` | git submodule | |
 
 ## Set up
