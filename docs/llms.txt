@@ -1,0 +1,27 @@
+# Dubon
+
+> Dubon is a free, open source (GPL-3.0) real-time voice changer for macOS. It is a menu bar app that converts your microphone with RVC voice models as you speak and offers the result to any app (Meet, Zoom, Slack, WhatsApp) as a virtual microphone called "Dubon Microphone".
+
+Key facts:
+
+- Platform: macOS 13 or later on Apple Silicon. Installed by building from source; there is no signed installer yet.
+- Price: free. No account, no telemetry. Capture, conversion and playback run on the Mac.
+- Latency: about one second between speaking and the converted voice.
+- Voices: any RVC model (.pth, optionally with .index). Dubon ships no voices; users bring their own and are asked to use only voices they have the right to use.
+- No audio routing tools needed: Dubon installs its own virtual microphone driver.
+- Parts: Swift menu bar app, Python engine (standard library only), Swift CoreAudio helper, C++ virtual microphone driver. The conversion is done by w-okada's voice changer, downloaded separately.
+- Install: `git clone --recurse-submodules https://github.com/waynermaia/dubon.git`, then `scripts/setup-converter.sh`, `scripts/build.sh`, `scripts/install.sh`.
+
+## Docs
+
+- [README](https://github.com/waynermaia/dubon/blob/main/README.md): what it does, install, configuration, limitations, responsible use, roadmap
+- [AGENTS.md](https://github.com/waynermaia/dubon/blob/main/AGENTS.md): step-by-step setup for AI coding agents, with checks, a worked example for adding voices and troubleshooting
+- [Website](https://waynermaia.github.io/dubon/): overview and questions
+
+## Project
+
+- [Source code](https://github.com/waynermaia/dubon)
+- [Changelog](https://github.com/waynermaia/dubon/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/waynermaia/dubon/blob/main/CONTRIBUTING.md)
+- [License: GPL-3.0-or-later](https://github.com/waynermaia/dubon/blob/main/LICENSE)
+- [Third-party notices](https://github.com/waynermaia/dubon/blob/main/THIRD_PARTY_NOTICES.md)
