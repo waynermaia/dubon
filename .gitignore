@@ -1,0 +1,18 @@
+# build output
+build/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# local state and logs never belong in the repo
+*.log
+config.json
+state.json
+
+# voice models are never committed (see README: responsible use)
+*.pth
+*.index
+*.onnx
+*.safetensors
