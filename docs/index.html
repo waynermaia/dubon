@@ -3,14 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dubon: talk in another voice, live, on any call</title>
-<meta name="description" content="Dubon is a free, open source macOS menu bar app that converts your microphone in real time with RVC voice models and works as a virtual microphone in any call app.">
+<title>Dubon: free, open source real-time voice changer for Mac</title>
+<meta name="description" content="Free, open source real-time voice changer for macOS. Talk in another voice on Meet, Zoom, Slack or WhatsApp using RVC models and a built-in virtual microphone.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://waynermaia.github.io/dubon/">
 <meta property="og:title" content="Dubon: talk in another voice, live, on any call">
+<meta property="og:site_name" content="Dubon">
 <meta property="og:description" content="A free, open source real-time voice changer for macOS. Works with Meet, Slack, Zoom and anything else that takes a microphone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://waynermaia.github.io/dubon/">
+<meta property="og:image" content="https://waynermaia.github.io/dubon/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dubon: talk in another voice. Real-time voice changer for macOS.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://waynermaia.github.io/dubon/assets/og.png">
 <meta name="theme-color" content="#130a1b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff7a3d'/%3E%3Cg stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 27v10M25 21v22M32 15v34M39 21v22M46 27v10'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Structured data. The FAQ entries repeat the Questions section word for word: change both together. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://waynermaia.github.io/dubon/#site",
+   "url": "https://waynermaia.github.io/dubon/",
+   "name": "Dubon",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://waynermaia.github.io/dubon/#app",
+   "name": "Dubon",
+   "url": "https://waynermaia.github.io/dubon/",
+   "description": "Dubon is a free, open source real-time voice changer for macOS. It converts your microphone with RVC voice models as you speak and works as a virtual microphone in any call app.",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Voice changer",
+   "operatingSystem": "macOS 13 or later, Apple Silicon",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "image": "https://waynermaia.github.io/dubon/assets/og.png",
+   "downloadUrl": "https://github.com/waynermaia/dubon",
+   "sameAs": [
+    "https://github.com/waynermaia/dubon"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "Wayner Maia",
+    "url": "https://github.com/waynermaia"
+   },
+   "featureList": [
+    "Real-time voice conversion with RVC models",
+    "Built-in virtual microphone for any call app",
+    "Menu bar control of voice, pitch and devices",
+    "Headphone monitor",
+    "Runs locally, no account or telemetry"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://waynermaia.github.io/dubon/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Dubon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dubon is a free, open source real-time voice changer for macOS. It is a menu bar app that converts your microphone with RVC voice models as you speak and offers the result to any app as a virtual microphone called Dubon Microphone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I use it in Google Meet, Zoom, Slack or WhatsApp?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the audio settings of the app and choose Dubon Microphone as the microphone. Any app that lets you pick a microphone can use it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need BlackHole, Loopback or another audio routing tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dubon installs its own virtual microphone, so there is nothing else to route or configure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Dubon is free software under the GPL-3.0: no account, no paid tier, no telemetry. If you distribute a modified version, it has to stay open too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which voices can I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any RVC voice model (a .pth file, optionally with its .index). Dubon ships no voices. Bring your own, and only voices you have the right to use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much delay is there?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About one second between what you say and what the call hears. Fine for talking, noticeable in fast back-and-forth."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my audio leave my Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Capture, conversion and playback all run on your Mac. There is no account and no telemetry."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Macs and apps does it work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Apple Silicon Macs on macOS 13 or later, and any app that lets you choose a microphone. It has been tested on few machines so far: if it breaks on yours, please open an issue."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there an installer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Today you build it from source with the three commands above. A signed installer is on the roadmap."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
@@ -246,7 +382,7 @@
         <span class="pill hot">Free and open source</span>
       </div>
       <h1 class="rise">Dubon</h1>
-      <p class="lead rise">Talk in another voice, live, on any call. A menu bar app for macOS that converts your microphone as you speak and shows up in Meet, Slack, Zoom or WhatsApp as just another microphone.</p>
+      <p class="lead rise">Talk in another voice, live, on any call. Dubon is a free, open source real-time voice changer for macOS: a menu bar app that converts your microphone as you speak and shows up in Meet, Slack, Zoom or WhatsApp as just another microphone.</p>
       <div class="actions rise">
         <a class="btn white" href="https://github.com/waynermaia/dubon#install">Get it on GitHub</a>
         <a class="btn line" href="#install">Install in three commands</a>
@@ -345,6 +481,9 @@
     <section id="questions">
       <div class="head rise"><h2>Questions</h2><p></p></div>
       <div class="faq rise">
+        <details><summary>What is Dubon?</summary><p>Dubon is a free, open source real-time voice changer for macOS. It is a menu bar app that converts your microphone with RVC voice models as you speak and offers the result to any app as a virtual microphone called Dubon Microphone.</p></details>
+        <details><summary>How do I use it in Google Meet, Zoom, Slack or WhatsApp?</summary><p>Open the audio settings of the app and choose Dubon Microphone as the microphone. Any app that lets you pick a microphone can use it.</p></details>
+        <details><summary>Do I need BlackHole, Loopback or another audio routing tool?</summary><p>No. Dubon installs its own virtual microphone, so there is nothing else to route or configure.</p></details>
         <details><summary>Is it really free?</summary><p>Yes. Dubon is free software under the GPL-3.0: no account, no paid tier, no telemetry. If you distribute a modified version, it has to stay open too.</p></details>
         <details><summary>Which voices can I use?</summary><p>Any RVC voice model (a <code>.pth</code> file, optionally with its <code>.index</code>). Dubon ships no voices. Bring your own, and only voices you have the right to use.</p></details>
         <details><summary>How much delay is there?</summary><p>About one second between what you say and what the call hears. Fine for talking, noticeable in fast back-and-forth.</p></details>
