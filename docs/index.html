@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubon: talk in another voice, live, on any call</title>
+<meta name="description" content="Dubon is a free, open source macOS menu bar app that converts your microphone in real time with RVC voice models and works as a virtual microphone in any call app.">
+<meta property="og:title" content="Dubon: talk in another voice, live, on any call">
+<meta property="og:description" content="A free, open source real-time voice changer for macOS. Works with Meet, Slack, Zoom and anything else that takes a microphone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://waynermaia.github.io/dubon/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8590c'/%3E%3Cg stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 27v10M25 21v22M32 15v34M39 21v22M46 27v10'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbfaf8; --surface: #ffffff; --text: #1c1a17; --muted: #6b655c; --line: #e7e2da;
+    --accent: #d9480f; --accent-text: #ffffff; --code-bg: #1c1a17; --code-text: #f1ede6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141311; --surface: #1d1b18; --text: #f1ede6; --muted: #a39c90; --line: #2e2b26;
+      --accent: #ff7a3d; --accent-text: #1a0d05; --code-bg: #0c0b0a; --code-text: #f1ede6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 68px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; max-width: 14ch; }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: var(--accent-text); }
+  .btn.ghost { color: var(--text); border: 1px solid var(--line); background: var(--surface); }
+  .btn:hover { filter: brightness(1.06); }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; margin: 8px 0 24px; }
+  .node { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .node b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .node span { color: var(--muted); font-size: 15px; }
+  .node.mid { border-color: var(--accent); }
+  .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+  @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; margin: 0 0 8px; }
+  p.sub { color: var(--muted); margin: 0 0 32px; max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  pre { background: var(--code-bg); color: var(--code-text); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 0 0 18px;
+        font: 14.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre .c { color: #8f887b; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  ol.steps { padding-left: 22px; margin: 0; }
+  ol.steps li { margin-bottom: 8px; }
+  ul.plain { padding-left: 20px; margin: 0; color: var(--muted); }
+  ul.plain li { margin-bottom: 8px; }
+  ul.plain b { color: var(--text); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 28px; } }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Dubon">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><g stroke="var(--accent-text)" stroke-width="5" stroke-linecap="round"><path d="M18 27v10M25 21v22M32 15v34M39 21v22M46 27v10"/></g></svg>
+      Dubon
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/waynermaia/dubon">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Talk in another voice, live, on any call.</h1>
+      <p class="lead">Dubon is a free, open source menu bar app for macOS. It converts your microphone in real time with RVC voice models and shows up in Meet, Slack, Zoom or WhatsApp as just another microphone.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/waynermaia/dubon#install">Get it on GitHub</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="meta">Free software (GPL-3.0) · macOS 13+ on Apple Silicon · runs entirely on your Mac</p>
+    </div>
+
+    <div class="flow" aria-label="Your microphone goes into Dubon, which feeds a virtual microphone your call app uses">
+      <div class="node"><b>Your microphone</b><span>Any input your Mac has: built-in, USB, headset.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node mid"><b>Dubon</b><span>Converts what you say into the voice you picked, chunk by chunk.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>Dubon Microphone</b><span>A virtual microphone. Select it in your call app and talk.</span></div>
+    </div>
+
+    <section id="features">
+      <h2>What you get</h2>
+      <p class="sub">Small on purpose: one icon in the menu bar and a microphone that works everywhere.</p>
+      <div class="grid">
+        <div class="card"><h3>Works with every call app</h3><p>Dubon installs its own virtual microphone. No audio routing, no extra tools to set up.</p></div>
+        <div class="card"><h3>Lives in the menu bar</h3><p>Switch voice, change pitch and pick your microphone from one menu. Each voice remembers its pitch.</p></div>
+        <div class="card"><h3>Hear yourself</h3><p>An optional monitor plays the converted voice in your headphones. Toggle it without interrupting the call.</p></div>
+        <div class="card"><h3>Stays up</h3><p>A watchdog restarts whatever stalls or dies and checks that your voice really arrives at the virtual microphone.</p></div>
+        <div class="card"><h3>Natural endings</h3><p>Voice models cut the end of words short. Dubon restores a natural decay so phrases do not end abruptly.</p></div>
+        <div class="card"><h3>Local and private</h3><p>No account, no telemetry. Your audio never leaves your Mac.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="sub">Four small parts, each replaceable.</p>
+      <div class="grid">
+        <div class="card"><h3>Menu bar app</h3><p>Swift. Starts the engine and controls it over a local API.</p></div>
+        <div class="card"><h3>Engine</h3><p>Python, standard library only. Splits your voice into 0.4 s chunks, has each one converted and keeps the pipeline alive.</p></div>
+        <div class="card"><h3>Audio helper</h3><p>Swift on CoreAudio. Captures and plays by device name, so nothing breaks when devices are plugged in or out.</p></div>
+        <div class="card"><h3>Virtual microphone</h3><p>A small macOS audio driver written for Dubon. What Dubon plays into it comes out as a microphone.</p></div>
+      </div>
+      <p class="sub" style="margin-top:24px">The conversion itself is done by <a href="https://github.com/w-okada/voice-changer">w-okada's voice changer</a>, which runs <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI">RVC</a> models. Dubon ships no voices: you bring your own.</p>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p class="sub">Dubon is young and is installed by building it. You need an Apple Silicon Mac and the Xcode Command Line Tools.</p>
+<pre><code>git clone --recurse-submodules https://github.com/waynermaia/dubon.git
+cd dubon
+
+scripts/setup-converter.sh   <span class="c"># downloads the voice converter (~800 MB)</span>
+scripts/build.sh             <span class="c"># builds Dubon.app and the virtual microphone</span>
+scripts/install.sh           <span class="c"># installs both; asks for your password</span></code></pre>
+      <ol class="steps">
+        <li>Open <b>Dubon</b> and allow microphone access.</li>
+        <li>Add a voice: <code>scripts/add-voice.py my-voice.pth --name "My voice"</code></li>
+        <li>In your call app, choose <b>Dubon Microphone</b>. Talk.</li>
+      </ol>
+      <p class="sub" style="margin-top:20px">The <a href="https://github.com/waynermaia/dubon#readme">README</a> has the details, the settings and how to uninstall.</p>
+    </section>
+
+    <section>
+      <div class="two">
+        <div>
+          <h2>Honest limits</h2>
+          <ul class="plain">
+            <li><b>About one second of delay.</b> Fine for talking, noticeable in fast back-and-forth.</li>
+            <li><b>Apple Silicon only</b>, built from source. A signed installer is on the roadmap.</li>
+            <li><b>Tested on few machines.</b> If it breaks on yours, please open an issue.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Use it responsibly</h2>
+          <ul class="plain">
+            <li><b>Only voices you have the right to use.</b> A voice is part of a person's identity.</li>
+            <li><b>Never to deceive, defraud or harass.</b></li>
+            <li><b>Say so when it matters</b> that the voice people hear is not yours.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Help make it better</h2>
+      <p class="sub">Dubon is open source and contributions of every size are welcome: a bug report, a fix, a test on your Mac.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/waynermaia/dubon">Star it on GitHub</a>
+        <a class="btn ghost" href="https://github.com/waynermaia/dubon/blob/main/CONTRIBUTING.md">How to contribute</a>
+        <a class="btn ghost" href="https://github.com/waynermaia/dubon/issues">Report a bug</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>Dubon is free software under the <a href="https://github.com/waynermaia/dubon/blob/main/LICENSE">GPL-3.0</a>. Made by <a href="https://github.com/waynermaia">Wayner Maia</a> and contributors.</span>
+      <span><a href="https://github.com/waynermaia/dubon">GitHub</a> · <a href="https://github.com/waynermaia/dubon/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/waynermaia/dubon/blob/main/SECURITY.md">Security</a></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
