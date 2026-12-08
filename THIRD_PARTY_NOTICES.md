@@ -8,6 +8,15 @@ Dubon is released under the [GNU General Public License v3.0 or later](LICENSE).
 | --- | --- | --- |
 | [libASPL](https://github.com/gavv/libASPL) | Linked statically into the virtual microphone driver. Included as a git submodule in `third_party/libASPL`. | MIT |
 
+## Bundled with the website
+
+These files are only used by the site in `docs/`. They are not part of the app.
+
+| Project | Used for | License |
+| --- | --- | --- |
+| [lottie-web](https://github.com/airbnb/lottie-web) | Plays the animations. `docs/assets/vendor/lottie_light.min.js`, version 5.12.2. | MIT |
+| [Geist](https://github.com/vercel/geist-font) | The typeface. `docs/assets/fonts/Geist-Variable.woff2`. | SIL Open Font License 1.1 |
+
 ## Downloaded separately, not distributed with Dubon
 
 | Project | Used for | License |
