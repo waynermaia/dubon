@@ -1,0 +1,49 @@
+name: Bug report
+description: Something is not working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. Please do not paste voice models or anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Dubon and pick a voice
+        2. Select "Dubon Microphone" in ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dubon version
+      description: The contents of the VERSION file, or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS
+      placeholder: MacBook Pro M3, macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Microphone and call app
+      placeholder: USB microphone, Google Meet in Chrome
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The last lines of ~/Library/Logs/Dubon/engine.log (menu > Show Logs). Check that nothing private is in them.
+      render: text

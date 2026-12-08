@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/waynermaia/dubon/discussions
+    about: Ask how to do something or float an idea before it becomes an issue.
+  - name: Security vulnerability
+    url: https://github.com/waynermaia/dubon/security/advisories/new
+    about: Report it privately, not as a public issue.
