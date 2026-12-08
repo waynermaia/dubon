@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build on macOS
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Build the app, the audio helper and the driver
+        run: scripts/build.sh
+
+      - name: Check the Python sources
+        run: python3 -m py_compile engine/dubon_engine.py scripts/add-voice.py
+
+      - name: Check the bundles
+        run: |
+          plutil -lint build/Dubon.app/Contents/Info.plist build/Dubon.driver/Contents/Info.plist
+          codesign --verify --verbose build/Dubon.app build/Dubon.driver
+          nm -gU build/Dubon.driver/Contents/MacOS/Dubon | grep -q DubonEntryPoint
+
+      - name: Smoke test the audio helper
+        run: |
+          build/dubon-audio list
+          # one second of a 440 Hz tone through the natural-tail filter must come out the same length
+          python3 -c "import array,math,sys; sys.stdout.buffer.write(array.array('h',[int(8000*math.sin(2*math.pi*440*i/48000)) for i in range(48000)]).tobytes())" > tone.raw
+          build/dubon-audio tail < tone.raw > out.raw
+          test "$(stat -f %z out.raw)" = "$(stat -f %z tone.raw)"
