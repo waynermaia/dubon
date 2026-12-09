@@ -17,7 +17,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   repair an existing install.
 - The engine could start one copy of the voice converter per request while the first was still
   loading, most of all on a first start. Dozens of copies could pile up and use all the
-  memory. It now runs one copy at most and stops leftover copies when it starts.
+  memory. It now runs one copy at most and stops leftover copies when it starts
+  ([#1](https://github.com/waynermaia/dubon/issues/1)).
 
 ## [0.1.0] - 2026-12-08
 
