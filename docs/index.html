@@ -225,6 +225,26 @@
   .hero .actions { margin-top: 34px; }
   .hero .meta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: var(--mute); font-size: 14px; }
 
+  /* the voice gallery in the hero: a shell of names, each one links to how to get it */
+  .voices { margin-top: 34px; }
+  .voices .label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 12px; color: var(--soft); font-size: 14px; }
+  .voices .label span { color: var(--mute); }
+  .voices .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 8px; }
+  a.voice { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); transition: transform .15s, background .15s, border-color .15s; }
+  a.voice:hover { transform: translateY(-1px); background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .22); }
+  a.voice .eq { display: flex; align-items: flex-end; gap: 2px; height: 15px; width: 13px; flex: none; }
+  a.voice .eq i { width: 2px; border-radius: 2px; background: var(--orange); }
+  a.voice .eq i:nth-child(1) { height: 6px; }
+  a.voice .eq i:nth-child(2) { height: 15px; }
+  a.voice .eq i:nth-child(3) { height: 10px; }
+  a.voice:hover .eq i { animation: eq .7s ease-in-out infinite alternate; }
+  a.voice:hover .eq i:nth-child(2) { animation-delay: .18s; }
+  a.voice:hover .eq i:nth-child(3) { animation-delay: .36s; }
+  @keyframes eq { from { height: 4px; } to { height: 15px; } }
+  a.voice b { font-weight: 450; font-size: 14.5px; letter-spacing: -.01em; }
+  a.voice small { margin-left: auto; color: var(--mute); font-size: 12px; white-space: nowrap; }
+
   /* the stage under the hero */
   .stage { margin-top: clamp(48px, 6vw, 84px); border-radius: 28px; border: 1px solid var(--line); overflow: hidden; position: relative;
     background:
@@ -436,6 +456,20 @@
         <a class="btn text" href="#features">See what it does</a>
       </div>
       <p class="meta rise">macOS 13 or later · Apple Silicon · runs entirely on your Mac <a class="pill" href="https://github.com/waynermaia/dubon/blob/main/CHANGELOG.md">What's new</a> <a class="pill" href="https://github.com/waynermaia/dubon#add-a-voice">How to add a voice</a></p>
+      <div class="voices rise">
+        <p class="label">Voices people look for <span>each one opens the README at how to get it</span></p>
+        <div class="grid">
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-zeze"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Zezé de Camargo</b><small>sertanejo</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-goku"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Goku</b><small>anime</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-lula"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Lula</b><small>speech</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-gusttavo"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Gusttavo Lima</b><small>sertanejo</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-galvao"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Galvão Bueno</b><small>narration</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-chaves"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Chaves</b><small>TV</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-silvio"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Silvio Santos</b><small>TV</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-morgan"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Morgan Freeman</b><small>cinema</small></a>
+          <a class="voice" href="https://github.com/waynermaia/dubon#voice-mj"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Michael Jackson</b><small>music</small></a>
+        </div>
+      </div>
     </div>
 
     <div class="stage rise">
@@ -532,7 +566,7 @@
         <details><summary>How do I use it in Google Meet, Zoom, Slack or WhatsApp?</summary><p>Open the audio settings of the app and choose Dubon Microphone as the microphone. Any app that lets you pick a microphone can use it.</p></details>
         <details><summary>Do I need BlackHole, Loopback or another audio routing tool?</summary><p>No. Dubon installs its own virtual microphone, so there is nothing else to route or configure.</p></details>
         <details><summary>Is it really free?</summary><p>Yes. Dubon is free software under the GPL-3.0: no account, no paid tier, no telemetry. If you distribute a modified version, it has to stay open too.</p></details>
-        <details><summary>Which voices can I use?</summary><p>Any RVC voice model (a <code>.pth</code> file, optionally with its <code>.index</code>). Dubon ships no voices. Bring your own, and only voices you have the right to use.</p></details>
+        <details><summary>Which voices can I use?</summary><p>Any RVC voice model (a <code>.pth</code> file, optionally with its <code>.index</code>). Dubon ships no voices. Bring your own, and only voices you have the right to use. The <a href="https://github.com/waynermaia/dubon#known-voices">known voices</a> list shows where people find models for the popular ones.</p></details>
         <details><summary>How much delay is there?</summary><p>About one second between what you say and what the call hears. Fine for talking, noticeable in fast back-and-forth.</p></details>
         <details><summary>Does my audio leave my Mac?</summary><p>No. Capture, conversion and playback all run on your Mac. There is no account and no telemetry.</p></details>
         <details><summary>Which Macs and apps does it work with?</summary><p>Apple Silicon Macs on macOS 13 or later, and any app that lets you choose a microphone. It has been tested on few machines so far: if it breaks on yours, please <a href="https://github.com/waynermaia/dubon/issues">open an issue</a>.</p></details>
