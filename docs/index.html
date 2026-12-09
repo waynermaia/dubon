@@ -320,13 +320,54 @@
     margin: 34px 0 -0.07em; user-select: none; color: transparent;
     background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 82%); -webkit-background-clip: text; background-clip: text; }
 
+  /* the sound switch and the cursor, both added by assets/fx.js */
+  .snd { width: 38px; height: 38px; padding: 0; flex: none; display: inline-grid; place-items: center; cursor: pointer; color: #fff;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); transition: border-color .15s; }
+  .snd:hover { border-color: rgba(255, 255, 255, .34); }
+  .snd span { display: flex; align-items: center; gap: 2.5px; height: 16px; }
+  .snd i { width: 2.5px; height: 100%; border-radius: 2px; background: currentColor; transition: transform .22s cubic-bezier(.2, .7, .2, 1), opacity .2s; }
+  .snd i:nth-child(1), .snd i:nth-child(5) { transform: scaleY(.32); }
+  .snd i:nth-child(2), .snd i:nth-child(4) { transform: scaleY(.66); }
+  .snd.say i:nth-child(odd) { transform: scaleY(.9); }
+  .snd.say i:nth-child(even) { transform: scaleY(.4); }
+  .snd[aria-pressed="false"] i { transform: scaleY(.14); opacity: .5; }
+
+  .fx-cursor, .fx-cursor * { cursor: none !important; }
+  .cur { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .2s; --v: 255, 207, 138; }
+  .cur.show { opacity: 1; }
+  .cur-ring, .cur-dot, .cur-wave { position: absolute; left: 0; top: 0; }
+  .cur-ring { width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; will-change: transform;
+    border: 1.5px solid rgba(var(--v), .7); background: rgba(var(--v), 0); box-shadow: 0 0 0 rgba(var(--v), 0);
+    transition: background-color .25s, border-color .25s, box-shadow .25s; }
+  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; will-change: transform;
+    background: rgb(var(--v)); box-shadow: 0 0 12px rgba(var(--v), .9); transition: opacity .15s, background-color .25s; }
+  .cur.wrap .cur-ring { border-color: rgba(var(--v), .95); background: rgba(var(--v), .12);
+    box-shadow: 0 0 30px rgba(var(--v), .38), inset 0 0 16px rgba(var(--v), .14); }
+  .cur.orb .cur-ring { border-color: rgba(var(--v), .95); background: rgba(19, 10, 27, .62); box-shadow: 0 0 36px rgba(var(--v), .5), inset 0 0 18px rgba(var(--v), .28); }
+  .cur.wrap .cur-dot, .cur.orb .cur-dot { opacity: 0; }
+  .cur.wrap.wide .cur-dot { opacity: 1; }
+  .cur-bars { display: flex; align-items: center; gap: 3px; height: 26px; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s; }
+  .cur.orb .cur-bars { opacity: 1; transform: none; }
+  .cur-bars i { width: 3px; height: 100%; border-radius: 2px; background: #fff; animation: cur-talk .8s ease-in-out infinite alternate paused; }
+  .cur.orb .cur-bars i { animation-play-state: running; }
+  .cur-bars i:nth-child(1) { animation-delay: -.5s; }
+  .cur-bars i:nth-child(2) { animation-delay: -.15s; }
+  .cur-bars i:nth-child(4) { animation-delay: -.65s; }
+  .cur-bars i:nth-child(5) { animation-delay: -.3s; }
+  @keyframes cur-talk { from { transform: scaleY(.22); } to { transform: scaleY(1); } }
+  .cur-wave, .cur-wave::after { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(var(--v), .8); opacity: 0;
+    animation: cur-wave .55s cubic-bezier(.2, .7, .2, 1); }
+  .cur-wave { margin: -22px 0 0 -22px; }
+  .cur-wave.strong::after { content: ""; position: absolute; inset: -1.5px; animation-delay: .13s; }
+  @keyframes cur-wave { from { transform: scale(.35); opacity: .85; } to { transform: scale(2.3); opacity: 0; } }
+
   /* entrance, only when scripts run and motion is welcome */
   .js .rise { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
   .js .rise.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .rise { opacity: 1; transform: none; transition: none; }
-    .btn, .btn.text::after, a.more::after { transition: none; }
+    .btn, .btn.text::after, a.more::after, .snd i { transition: none; }
   }
 
   @media (max-width: 1020px) {
@@ -337,6 +378,7 @@
   }
   @media (max-width: 780px) {
     .nav nav a.link { display: none; }
+    .nav nav { gap: 10px; }
     .head { grid-template-columns: 1fr; }
     .cards.two { grid-template-columns: 1fr; }
     .card.big .top { padding: 26px 24px 24px; }
@@ -552,6 +594,7 @@
 </footer>
 
 <script src="assets/vendor/lottie_light.min.js" defer></script>
+<script src="assets/fx.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
