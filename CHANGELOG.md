@@ -15,7 +15,9 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The voice converter no longer opens a blank window called `voice-changer-native-client` on
   a fresh install. It now runs in the background. Run `scripts/setup-converter.sh` again to
   repair an existing install.
-- Several requests arriving while the converter was down could each start a copy of it.
+- The engine could start one copy of the voice converter per request while the first was still
+  loading, most of all on a first start. Dozens of copies could pile up and use all the
+  memory. It now runs one copy at most and stops leftover copies when it starts.
 
 ## [0.1.0] - 2026-12-08
 

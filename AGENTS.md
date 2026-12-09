@@ -147,6 +147,7 @@ will pick up the converted voice.
 | "Dubon Microphone" is not in the call app | Driver not installed, or the call app was already open when it was. | Run `scripts/install.sh` again, then restart the call app. |
 | Stuck on "Starting the voice converter…" | First start is still downloading weights, or the converter failed. | Read `~/Library/Application Support/Dubon/converter.log`. |
 | A blank window called `voice-changer-native-client` opens | The converter was started by hand, or set up by a version of Dubon that did not remove its window yet. | Update Dubon (`git pull`, `scripts/build.sh`, `scripts/install.sh`) and run `scripts/setup-converter.sh` again (it downloads nothing the second time). Then close that window: Dubon notices the converter stopped and starts it again within a minute, this time with no window. |
+| The Mac gets slow and Activity Monitor shows many `MMVCServerSIO` processes | An older version of Dubon started a copy of the converter per request while the first was still loading. | Update Dubon (`git pull`, `scripts/build.sh`, `scripts/install.sh`) and reopen it: the engine stops the extra copies when it starts and keeps one. To clear them by hand first: quit Dubon, then `pkill -f MMVCServerSIO`. |
 | No voices in the menu | None were added. | See "Add voices" above. |
 | Voice sounds too low, too high or robotic | Pitch does not match the person's own voice. | Change **Pitch**, one or two steps at a time. |
 | Switching voice takes many seconds | That voice has a very large `.index`. | Add it again without `--index`. |
