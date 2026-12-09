@@ -109,6 +109,37 @@ for which ones to add.
 > [!WARNING]
 > A `.pth` model is a Python pickle and can run code when it is loaded. Only add models you trust.
 
+### Known voices
+
+Dubon ships no model, but most voices people ask for already exist as RVC models trained and
+published by other people. This is a map, not a download: pick a name, find a model for it, add
+it with the command above.
+
+The recipe is the same for all of them:
+
+1. **Find a model.** Search the name plus `rvc` on [voice-models.com](https://voice-models.com),
+   [weights.gg](https://weights.gg) or [Hugging Face](https://huggingface.co/models?search=rvc).
+   Download the `.pth` file, and the `.index` if the page has one.
+2. **Add it.** `scripts/add-voice.py ~/Downloads/<file>.pth --index ~/Downloads/<file>.index --name "<Name>"`
+   (drop `--index` when there is no `.index`). The voice appears in the menu a few seconds later.
+3. **Tune the pitch** in the menu until it sounds like that voice and not like you.
+
+| Voice | Search for | Sounds like |
+| --- | --- | --- |
+| <a id="voice-zeze"></a>**Zezé de Camargo** | `zeze de camargo rvc` | sertanejo, the duo years |
+| <a id="voice-goku"></a>**Goku** | `goku rvc`, `goku dublado rvc` | anime, the loud one |
+| <a id="voice-lula"></a>**Lula** | `lula rvc`, `lula presidente rvc` | a speech, not a call |
+| <a id="voice-gusttavo"></a>**Gusttavo Lima** | `gusttavo lima rvc` | sertanejo, the festival one |
+| <a id="voice-galvao"></a>**Galvão Bueno** | `galvao bueno rvc` | the last lap of a Grand Prix |
+| <a id="voice-chaves"></a>**Chaves** | `chaves rvc`, `el chavo rvc` | the TV series |
+| <a id="voice-silvio"></a>**Silvio Santos** | `silvio santos rvc` | Sunday television |
+| <a id="voice-morgan"></a>**Morgan Freeman** | `morgan freeman rvc` | every documentary |
+| <a id="voice-mj"></a>**Michael Jackson** | `michael jackson rvc` | the high voice, not the low one |
+
+The names point at models made by other people, not endorsed copies: none of these people
+trained or approved them. Check the model page before downloading, and only use voices you have
+the right to use (see [Responsible use](#responsible-use)).
+
 ### Use it
 
 1. Click the Dubon icon in the menu bar and pick a voice.
@@ -150,8 +181,8 @@ accessibility, with voices you have the right to use.
 - Do not use someone's voice without their consent.
 - Tell people when it matters that the voice they hear is not yours.
 
-This repository contains no voice models and does not link to any. Contributions that add
-models of real people, or catalogs of them, will not be accepted.
+This repository contains no voice models. The [known voices](#known-voices) list only points at
+models other people published; contributions that add model files are still not accepted.
 
 ## Roadmap
 
