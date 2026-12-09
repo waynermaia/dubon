@@ -31,12 +31,6 @@ The converter downloads its own base weights (such as ContentVec and RMVPE) and 
 on first start. Those files carry their own licenses and terms of use; check them before
 redistributing anything that includes them.
 
-## Optional, never included or linked
-
-| Project | Note | License |
-| --- | --- | --- |
-| [BlackHole](https://github.com/ExistentialAudio/BlackHole) | If it happens to be installed, Dubon also plays the converted voice on it. Dubon contains no BlackHole code. | GPL-3.0 |
-
 ## Voice models
 
 Dubon ships no voice models. Models you add are yours to license and to use responsibly.

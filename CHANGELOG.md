@@ -10,6 +10,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `AGENTS.md`: a step-by-step setup guide for AI coding agents, with a worked example for adding voices.
 
+### Removed
+
+- BlackHole as an alternative virtual microphone. Dubon uses its own "Dubon Microphone" only,
+  and the `vmic` field is gone from `/api/status`.
+
 ### Fixed
 
 - The voice converter no longer opens a blank window called `voice-changer-native-client` on

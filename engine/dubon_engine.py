@@ -36,7 +36,6 @@ AUDIO = os.environ.get("DUBON_AUDIO") or next(
 
 SINK = "uid:app.dubon.sink"          # hidden output of the Dubon driver; what is written here comes out of the mic
 VMIC = r"^Dubon Microphone$"
-BLACKHOLE = r"blackhole"             # supported as an alternative virtual microphone if it is installed
 RATE = 48000
 
 DEFAULTS = {
@@ -309,7 +308,6 @@ class Live:
         self.isolate = bool(st.get("isolate", False))
         self.mic_name = ""
         self.monitor_name = ""
-        self.vmic = ""
         self.on_preferred_mic = True
         self.procs = []
         self.sinks = []
@@ -421,18 +419,8 @@ class Live:
             if not self.mic_name:
                 raise RuntimeError("no microphone found")
 
-            # virtual microphone: the Dubon driver and/or BlackHole, whichever is installed
-            dubon = bool(which("out", SINK))
-            blackhole = bool(which("out", BLACKHOLE))
-            if not (dubon or blackhole):
-                raise RuntimeError("no virtual microphone found (install the Dubon driver: scripts/install.sh)")
-            outs = []
-            if dubon:
-                outs.append(SINK)
-            if blackhole:
-                subprocess.run([AUDIO, "full", BLACKHOLE])   # call apps sometimes turn its volume down
-                outs.append(BLACKHOLE)
-            self.vmic = "dubon" if dubon else "blackhole"
+            if not which("out", SINK):
+                raise RuntimeError("the Dubon virtual microphone is not installed (run scripts/install.sh)")
 
             self.stats = {"chunks": 0, "avg_ms": 0, "late": 0, "error": ""}
             self.stop_ev = stop_ev = threading.Event()
@@ -440,9 +428,9 @@ class Live:
             # "invp" captures through Apple's voice processing (native noise reduction / Voice Isolation)
             src = subprocess.Popen([AUDIO, "invp" if self.isolate else "in", exact(self.mic_name)],
                                    stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
-            self.sinks = sinks = [subprocess.Popen([AUDIO, "out", rx], stdin=subprocess.PIPE) for rx in outs]
+            self.sinks = sinks = [subprocess.Popen([AUDIO, "out", SINK], stdin=subprocess.PIPE)]
             # listen to the virtual microphone the way a call app does, to know the voice really gets there
-            probe = subprocess.Popen([AUDIO, "in", VMIC if dubon else BLACKHOLE], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
+            probe = subprocess.Popen([AUDIO, "in", VMIC], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
             self.procs = [src] + sinks + [probe]
             self.mon_proc = None
             self.monitor = False
@@ -578,7 +566,7 @@ class Live:
     def status(self):
         return {"on": self.on, "voice": self.voice, "tran": self.tran, "monitor": self.monitor,
                 "monitor_want": self.monitor_want, "isolate": self.isolate, "switching": self.paused,
-                "vmic": self.vmic, "mic": self.mic_name, "monitor_device": self.monitor_name,
+                "mic": self.mic_name, "monitor_device": self.monitor_name,
                 "chunk_ms": round(self.CHUNK * 1000 / RATE), **self.stats}
 
 
