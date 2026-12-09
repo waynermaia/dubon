@@ -147,7 +147,58 @@ def hide_converter_window(d):
         return None
 
 
-CONVERTER_START = threading.Lock()    # two requests at once must not start two converters
+CONVERTER_START = threading.Lock()    # one start at a time
+START_WAIT = 180                      # seconds one request waits for a converter that is starting
+STUCK_AFTER = 30 * 60                 # a copy that has not answered for this long is not going to
+STARTING = "the voice converter is still starting (its first start downloads weights and takes a few minutes)"
+
+
+def _seconds(etime):
+    """ps prints elapsed time as [[dd-]hh:]mm:ss."""
+    days, _, rest = etime.rpartition("-")
+    parts = [int(x) for x in rest.split(":")]
+    parts = [0] * (3 - len(parts)) + parts
+    return int(days or 0) * 86400 + parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
+def converter_copies(d):
+    """Converters this engine (or an earlier one) started from folder d and that are still alive.
+
+    Each is (process group, seconds alive). A copy is recognised by its launcher: `bash <d>/startHttp.command`
+    leading a process group of its own, which is exactly how start_converter starts it. A converter someone
+    started by hand does not look like that and is never touched.
+    """
+    launcher = "bash " + os.path.join(d, "startHttp.command")
+    try:
+        out = subprocess.run(["ps", "-axo", "pid=,pgid=,etime=,command="], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    copies = []
+    for line in out.splitlines():
+        f = line.split(None, 3)
+        if len(f) == 4 and f[0] == f[1] and f[3].strip() == launcher:
+            copies.append((int(f[0]), _seconds(f[2])))
+    return copies
+
+
+def stop_converter_copies(copies):
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        for group, _ in copies:
+            try:
+                os.killpg(group, sig)
+            except OSError:
+                pass                     # already gone
+        time.sleep(2)
+
+
+def tidy_converters(cfg):
+    """More than one copy is never right: earlier versions could start one per request while the first was
+    still loading, and the extra copies stay around for ever, using memory. Stop them all; one is started
+    again when it is needed."""
+    copies = converter_copies(os.path.expanduser(cfg["converter_dir"]))
+    if len(copies) > 1:
+        log("found %d copies of the voice converter running: stopping them all" % len(copies))
+        stop_converter_copies(copies)
 
 
 def ensure_converter(cfg):
@@ -155,27 +206,46 @@ def ensure_converter(cfg):
     url = find_converter(cfg)
     if url:
         return url
-    with CONVERTER_START:
-        return find_converter(cfg) or start_converter(cfg)   # another request may have started it meanwhile
+    if not CONVERTER_START.acquire(blocking=False):
+        raise RuntimeError(STARTING)     # another request is already waiting for it: do not queue up behind it
+    try:
+        return find_converter(cfg) or start_converter(cfg)
+    finally:
+        CONVERTER_START.release()
 
 
 def start_converter(cfg):
+    """Start the converter unless a copy is already on its way up, then wait for it to answer.
+
+    A converter can take minutes to answer on its first start, and a busy Mac can make a running one miss
+    a check. Neither is a reason to start another copy: that only makes the Mac slower.
+    """
     d = os.path.expanduser(cfg["converter_dir"])
     script = os.path.join(d, "startHttp.command")
     if not os.path.exists(script):
         raise RuntimeError("voice converter not found in %s (run scripts/setup-converter.sh)" % d)
-    if hide_converter_window(d):
-        log("the voice converter will run without its window")
-    log("starting the voice converter in", d)
-    out = open(os.path.join(SUPPORT, "converter.log"), "ab")
-    subprocess.Popen(["bash", script], cwd=d, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                     start_new_session=True, env={**os.environ, "PYTORCH_ENABLE_MPS_FALLBACK": "1"})
-    for _ in range(180):
+    copies = converter_copies(d)
+    if len(copies) > 1 or (copies and copies[0][1] > STUCK_AFTER):
+        log("stopping %d cop%s of the voice converter that never answered" % (len(copies), "y" if len(copies) == 1 else "ies"))
+        stop_converter_copies(copies)
+        copies = []
+    if copies:
+        log("the voice converter was started %d s ago and has not answered yet: waiting for it" % copies[0][1])
+    else:
+        if hide_converter_window(d):
+            log("the voice converter will run without its window")
+        log("starting the voice converter in", d)
+        out = open(os.path.join(SUPPORT, "converter.log"), "ab")
+        subprocess.Popen(["bash", script], cwd=d, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         start_new_session=True, env={**os.environ, "PYTORCH_ENABLE_MPS_FALLBACK": "1"})
+    for i in range(START_WAIT):
         time.sleep(1)
         url = find_converter(cfg)
         if url:
             return url
-    raise RuntimeError("the voice converter did not start (see converter.log)")
+        if i % 5 == 4 and not converter_copies(d):
+            raise RuntimeError("the voice converter stopped while it was starting (see converter.log)")
+    raise RuntimeError(STARTING)
 
 
 def converter_set(url, key, value):
@@ -650,6 +720,7 @@ def main():
     signal.signal(signal.SIGTERM, bye)
     signal.signal(signal.SIGINT, bye)
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    tidy_converters(config())
     threading.Thread(target=watchdog, daemon=True).start()
     log("Dubon engine on http://127.0.0.1:%d (audio helper: %s)" % (PORT, AUDIO))
     server.serve_forever()
