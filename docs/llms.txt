@@ -7,7 +7,7 @@ Key facts:
 - Platform: macOS 13 or later on Apple Silicon. Installed by building from source; there is no signed installer yet.
 - Price: free. No account, no telemetry. Capture, conversion and playback run on the Mac.
 - Latency: about one second between speaking and the converted voice.
-- Voices: any RVC model (.pth, optionally with .index). Dubon ships no voices; users bring their own and are asked to use only voices they have the right to use.
+- Voices: any RVC model (.pth, optionally with .index). Dubon ships no voices; users bring their own and are asked to use only voices they have the right to use. The README has a "Known voices" list pointing at where people find models for popular voices.
 - No audio routing tools needed: Dubon installs its own virtual microphone driver.
 - Parts: Swift menu bar app, Python engine (standard library only), Swift CoreAudio helper, C++ virtual microphone driver. The conversion is done by w-okada's voice changer, downloaded separately.
 - Install: `git clone --recurse-submodules https://github.com/waynermaia/dubon.git`, then `scripts/setup-converter.sh`, `scripts/build.sh`, `scripts/install.sh`.
