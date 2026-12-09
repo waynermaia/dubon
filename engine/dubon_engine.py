@@ -114,6 +114,39 @@ def find_converter(cfg):
     return None
 
 
+# The converter opens a window of its own and stops when that window program exits. Dubon
+# drives the converter over HTTP and never needs the window, so this stands in for it.
+WINDOW_STAND_IN = """#!/bin/sh
+# Put here by Dubon in place of the voice converter's window program, so that the converter
+# runs in the background with no window. It shows nothing and ends when the converter does.
+# The original program is next to this file with ".window" added to its name: rename it
+# back to get the window again.
+while kill -0 "$PPID" 2>/dev/null; do sleep 5; done
+"""
+
+
+def hide_converter_window(d):
+    """Swap the converter's window program for a stand-in that shows nothing.
+
+    Safe to call every time. Returns True if it changed something, False if the stand-in was
+    already there and None if the converter does not look the way this expects.
+    """
+    client = os.path.join(d, "MMVCServerSIO.app", "Contents", "MacOS", "voice-changer-native-client.app",
+                          "Contents", "MacOS", "voice-changer-native-client")
+    try:
+        with open(client, "rb") as f:
+            if f.read(len(WINDOW_STAND_IN) + 1) == WINDOW_STAND_IN.encode():
+                return False
+        os.replace(client, client + ".window")
+        with open(client, "w") as f:
+            f.write(WINDOW_STAND_IN)
+        os.chmod(client, 0o755)
+        return True
+    except OSError as e:
+        log("could not hide the converter window:", e)
+        return None
+
+
 def ensure_converter(cfg):
     """URL of the running converter, starting it if needed."""
     url = find_converter(cfg)
@@ -123,6 +156,8 @@ def ensure_converter(cfg):
     script = os.path.join(d, "startHttp.command")
     if not os.path.exists(script):
         raise RuntimeError("voice converter not found in %s (run scripts/setup-converter.sh)" % d)
+    if hide_converter_window(d):
+        log("the voice converter will run without its window")
     log("starting the voice converter in", d)
     out = open(os.path.join(SUPPORT, "converter.log"), "ab")
     subprocess.Popen(["bash", script], cwd=d, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,

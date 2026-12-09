@@ -8,26 +8,34 @@ URL="https://huggingface.co/wok000/vcclient000/resolve/main/MMVCServerSIO_mac_on
 DEST="${DUBON_CONVERTER_DIR:-$HOME/Library/Application Support/Dubon/converter}"
 
 if [[ -f "$DEST/startHttp.command" ]]; then
-  echo "converter already installed in $DEST"; exit 0
+  echo "converter already installed in $DEST"
+else
+  TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+  echo "downloading the voice converter ${VERSION}…"
+  curl -L --fail --progress-bar -o "$TMP/converter.zip" "$URL"
+  echo "unpacking…"
+  ditto -x -k "$TMP/converter.zip" "$TMP/unpacked"
+  START=$(find "$TMP/unpacked" -name startHttp.command -maxdepth 3 | head -1)
+  [[ -n "$START" ]] || { echo "unexpected archive layout: startHttp.command not found"; exit 1; }
+  mkdir -p "$(dirname "$DEST")"
+  mv "$(dirname "$START")" "$DEST"
+  xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
+  chmod +x "$DEST"/*.command
+  echo "converter installed in $DEST"
 fi
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-echo "downloading the voice converter ${VERSION}…"
-curl -L --fail --progress-bar -o "$TMP/converter.zip" "$URL"
-echo "unpacking…"
-ditto -x -k "$TMP/converter.zip" "$TMP/unpacked"
-START=$(find "$TMP/unpacked" -name startHttp.command -maxdepth 3 | head -1)
-[[ -n "$START" ]] || { echo "unexpected archive layout: startHttp.command not found"; exit 1; }
-mkdir -p "$(dirname "$DEST")"
-mv "$(dirname "$START")" "$DEST"
-xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
-chmod +x "$DEST"/*.command
 
-# The converter ships with a window of its own and stops when that window is closed.
-# Dubon drives it over HTTP, so keep the window running but out of the Dock.
-CLIENT="$DEST/MMVCServerSIO.app/Contents/MacOS/voice-changer-native-client.app"
-if [[ -f "$CLIENT/Contents/Info.plist" ]]; then
-  plutil -replace LSUIElement -bool true "$CLIENT/Contents/Info.plist"
-  codesign --force --sign - "$CLIENT" 2>/dev/null || true
-fi
-echo "converter installed in $DEST"
-echo "add your RVC voice models through the converter (see the README), then open Dubon."
+# The converter ships with a window of its own and stops when that window program exits.
+# Dubon drives it over HTTP, so swap the window for a stand-in that shows nothing. The engine
+# does the same before it starts the converter; doing it here too means no window ever opens,
+# and running this script again repairs an older install.
+ENGINE="$(cd "$(dirname "$0")/../engine" && pwd)"
+python3 - "$ENGINE" "$DEST" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import dubon_engine
+print({True: "the converter will run in the background, without a window",
+       False: "the converter is already set to run without a window",
+       None: "warning: the converter will still open its window (see the line above)"}[dubon_engine.hide_converter_window(sys.argv[2])])
+PY
+echo "do not start the converter yourself: Dubon starts it when it opens."
+echo "next: add a voice with scripts/add-voice.py, then open Dubon."
