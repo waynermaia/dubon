@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Added
 
 - `AGENTS.md`: a step-by-step setup guide for AI coding agents, with a worked example for adding voices.
@@ -40,5 +42,6 @@ First public release.
 - Voice Isolation (beta): capture through Apple's native voice processing.
 - `scripts/add-voice.py` to load a model into the converter.
 
-[Unreleased]: https://github.com/waynermaia/dubon/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/waynermaia/dubon/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/waynermaia/dubon/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/waynermaia/dubon/releases/tag/v0.1.0
