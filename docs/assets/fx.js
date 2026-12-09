@@ -215,14 +215,14 @@
     var el = document.createElement("div");
     el.className = "cur";
     el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<div class="cur-ring"><span class="cur-bars"><i></i><i></i><i></i><i></i><i></i></span></div><div class="cur-dot"></div>';
+    el.innerHTML = '<div class="cur-halo"><div class="cur-ring"><span class="cur-bars"><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="cur-dot"></div>';
     document.body.appendChild(el);
-    var ring = el.firstChild, dot = el.lastChild;
+    var halo = el.firstChild, ring = halo.firstChild, dot = el.lastChild;   // the halo leaves room for the glow around the ring
 
     var REST = 36;                                         // ring diameter when over nothing
     var px = 0, py = 0;                                    // the pointer
     var x = 0, y = 0, w = REST, h = REST, r = REST / 2;    // the ring as drawn
-    var target = null, mode = "", padX = 0, padY = 0, corner = 0;
+    var target = null, mode = "", padX = 0, padY = 0, corner = 0, clip = null, cut = "";
     var down = false, kick = 0, raf = 0, last = 0, active = false;
 
     function show(on) {
@@ -242,8 +242,25 @@
       return node.getBoundingClientRect();
     }
 
+    // the nearest ancestor that hides what overflows it, such as a row of cards that scrolls sideways
+    function clipper(node) {
+      for (var n = node.parentElement; n && n !== document.body; n = n.parentElement) {
+        if (getComputedStyle(n).overflowX !== "visible") return n;
+      }
+      return null;
+    }
+    function setCut(left, right) {
+      var c = (left ? "l" : "") + (right ? "r" : "");
+      if (c === cut) return;
+      cut = c;
+      el.classList.toggle("cut-l", left);
+      el.classList.toggle("cut-r", right);
+    }
+
     function aim(node, m) {
       target = node; mode = node ? m : "";
+      clip = mode === "wrap" ? clipper(node) : null;
+      if (!clip) setCut(false, false);
       el.classList.toggle("wrap", mode === "wrap");
       el.classList.toggle("orb", mode === "orb");
       if (mode === "wrap") {
@@ -265,15 +282,23 @@
       var tx = px, ty = py, tw = REST, th = REST, tr = REST / 2;
 
       if (target) {
-        var b = box(target);
-        if (px < b.left - 10 || px > b.right + 10 || py < b.top - 10 || py > b.bottom + 10) {
+        var b = box(target), l = b.left, r2 = b.right, t = b.top, bt = b.bottom, cutL = false, cutR = false;
+        if (clip) {                                          // wrap only the part that can be seen
+          var c = clip.getBoundingClientRect();
+          if (l < c.left - 1) { l = c.left; cutL = true; }
+          if (r2 > c.right + 1) { r2 = c.right; cutR = true; }
+          t = Math.max(t, c.top); bt = Math.min(bt, c.bottom);
+        }
+        if (px < l - 10 || px > r2 + 10 || py < t - 10 || py > bt + 10) {
           hot = null; hotMode = ""; aim(null, "");           // it scrolled away from under the pointer
         } else if (mode === "wrap") {
-          var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+          var x0 = cutL ? l : l - padX, x1 = cutR ? r2 : r2 + padX, y0 = t - padY, y1 = bt + padY;
+          var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
           // lean a little towards the pointer, never enough to uncover the element
-          tx = cx + Math.max(-4, Math.min(4, (px - cx) * 0.08));
+          tx = cx + (cutL || cutR ? 0 : Math.max(-4, Math.min(4, (px - cx) * 0.08)));
           ty = cy + Math.max(-3, Math.min(3, (py - cy) * 0.14));
-          tw = b.width + padX * 2; th = b.height + padY * 2; tr = Math.min(th / 2, corner);
+          tw = x1 - x0; th = y1 - y0; tr = Math.min(th / 2, corner);
+          setCut(cutL, cutR);                                // the cut side fades out instead of ending in a hard edge
         } else {
           tw = th = 62; tr = 31;
         }
@@ -291,7 +316,7 @@
       ring.style.width = w.toFixed(1) + "px";
       ring.style.height = h.toFixed(1) + "px";
       ring.style.borderRadius = r.toFixed(1) + "px";
-      ring.style.transform = "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px,0)" +
+      halo.style.transform = "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px,0)" +
         (stretch > 0.01 ? " rotate(" + Math.atan2(vy, vx).toFixed(3) + "rad) scale(" + (1 + stretch).toFixed(3) + "," + (1 - stretch * 0.5).toFixed(3) + ")" : "");
       dot.style.transform = "translate3d(" + px + "px," + py + "px,0)";
 
