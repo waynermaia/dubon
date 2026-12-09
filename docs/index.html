@@ -207,6 +207,7 @@
   .btn.text::after, a.more::after { content: "→"; transition: transform .15s; }
   .btn.text:hover::after, a.more:hover::after { transform: translateX(3px); }
   .btn.small { padding: 10px 16px; font-size: 14px; }
+  .btn.small svg { width: 16px; height: 16px; }
   .pill { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
     color: var(--soft); background: rgba(255, 255, 255, .07); border: 1px solid var(--line); }
   .pill.hot { color: #fff; border-color: transparent; background: linear-gradient(120deg, var(--orange), var(--pink)); }
@@ -390,6 +391,9 @@
     .stage .bar span { display: none; }
     pre { padding: 20px 18px; font-size: 13px; }
   }
+  @media (max-width: 380px) {
+    .nav .long { display: none; }
+  }
   @media (max-width: 520px) {
     .cards.four { grid-template-columns: 1fr; }
     .foot { grid-template-columns: 1fr 1fr; }
@@ -412,7 +416,7 @@
       <a class="link" href="#inside">How it works</a>
       <a class="link" href="#install">Install</a>
       <a class="link" href="#questions">Questions</a>
-      <a class="btn white small" href="https://github.com/waynermaia/dubon">Get it on GitHub</a>
+      <a class="btn white small" href="https://github.com/waynermaia/dubon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span><span class="long">Get it on </span>GitHub</span></a>
     </nav>
   </div>
 </header>
@@ -427,7 +431,7 @@
       <h1 class="rise">Dubon</h1>
       <p class="lead rise">Talk in another voice, live, on any call. Dubon is a free, open source real-time voice changer for macOS: a menu bar app that converts your microphone as you speak and shows up in Meet, Slack, Zoom or WhatsApp as just another microphone.</p>
       <div class="actions rise">
-        <a class="btn white" href="https://github.com/waynermaia/dubon#install">Get it on GitHub</a>
+        <a class="btn white" href="https://github.com/waynermaia/dubon#install"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
         <a class="btn line" href="#install">Install in three commands</a>
         <a class="btn text" href="#features">See what it does</a>
       </div>
