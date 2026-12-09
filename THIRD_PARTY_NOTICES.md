@@ -17,6 +17,9 @@ These files are only used by the site in `docs/`. They are not part of the app.
 | [lottie-web](https://github.com/airbnb/lottie-web) | Plays the animations. `docs/assets/vendor/lottie_light.min.js`, version 5.12.2. | MIT |
 | [Geist](https://github.com/vercel/geist-font) | The typeface. `docs/assets/fonts/Geist-Variable.woff2`. | SIL Open Font License 1.1 |
 
+The GitHub mark on the site is a trademark of GitHub, Inc. It is used only to link to the
+project's repository there.
+
 ## Downloaded separately, not distributed with Dubon
 
 | Project | Used for | License |
