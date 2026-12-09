@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Downloads the voice converter Dubon drives: w-okada's voice changer (MIT), the build that
 # runs RVC models on a Mac. About 800 MB; on its first start the converter downloads its own
-# base weights (another ~1.5 GB), so the first launch takes a few minutes.
+# base weights (another ~1.8 GB), so the first launch takes a few minutes.
 set -euo pipefail
 VERSION="v.1.5.3.17b"
 URL="https://huggingface.co/wok000/vcclient000/resolve/main/MMVCServerSIO_mac_onnxcpu-nocuda_${VERSION}.zip"

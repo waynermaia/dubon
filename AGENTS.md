@@ -19,7 +19,7 @@ This guide is written for AI coding agents (and for people who like checklists) 
 uname -m          # must print arm64
 sw_vers           # macOS 13 or later
 xcode-select -p   # must print a path; otherwise: xcode-select --install
-df -h ~           # about 3 GB free
+df -h ~           # about 4 GB free
 ```
 
 ## Steps only the person can do
@@ -45,8 +45,9 @@ open -a Dubon
 
 Notes:
 
-- `setup-converter.sh` is the least tested step. If it fails, show the person the output
-  and open an issue with it.
+- `setup-converter.sh` downloads about 800 MB and unpacks it to about 2 GB. On its first
+  start the converter downloads its base weights, and the folder grows to about 3.7 GB. If
+  the script fails, show the person the output and open an issue with it.
 - `INSTALL_DIR=~/Applications scripts/install.sh` installs the app without touching
   `/Applications`. The driver still needs sudo.
 - The first start takes a few minutes while the converter downloads its base weights. The
@@ -80,6 +81,9 @@ curl -s --noproxy '*' http://127.0.0.1:18990/api/status    # "on": true once aud
 curl -s --noproxy '*' http://127.0.0.1:18990/api/voices    # [{"id": "0", "name": "..."}, ...]
 build/dubon-audio list | grep -i dubon                     # the virtual microphone is installed
 ```
+
+A new converter comes with four sample voices of its own, so `/api/voices` is not empty and
+Dubon starts on the first of them even before any voice is added.
 
 `/api/status` also reports the microphone in use (`mic`), the current voice (`voice`, a slot
 number), the pitch (`tran`) and whether a voice switch is in progress (`switching`).
@@ -148,7 +152,7 @@ will pick up the converted voice.
 | Stuck on "Starting the voice converter…" | First start is still downloading weights, or the converter failed. | Read `~/Library/Application Support/Dubon/converter.log`. |
 | A blank window called `voice-changer-native-client` opens | The converter was started by hand, or set up by a version of Dubon that did not remove its window yet. | Update Dubon (`git pull`, `scripts/build.sh`, `scripts/install.sh`) and run `scripts/setup-converter.sh` again (it downloads nothing the second time). Then close that window: Dubon notices the converter stopped and starts it again within a minute, this time with no window. |
 | The Mac gets slow and Activity Monitor shows many `MMVCServerSIO` processes | An older version of Dubon started a copy of the converter per request while the first was still loading. | Update Dubon (`git pull`, `scripts/build.sh`, `scripts/install.sh`) and reopen it: the engine stops the extra copies when it starts and keeps one. To clear them by hand first: quit Dubon, then `pkill -f MMVCServerSIO`. |
-| No voices in the menu | None were added. | See "Add voices" above. |
+| The menu only has four voices with Japanese names | Those are the sample voices that come with the converter. No voice was added yet. | See "Add voices" above. Added voices come after the samples. |
 | Voice sounds too low, too high or robotic | Pitch does not match the person's own voice. | Change **Pitch**, one or two steps at a time. |
 | Switching voice takes many seconds | That voice has a very large `.index`. | Add it again without `--index`. |
 | The icon is not in the menu bar | On a Mac with a notch, a full menu bar hides extra icons. | Quit another menu bar app, then reopen Dubon. |

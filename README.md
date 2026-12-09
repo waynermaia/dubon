@@ -60,7 +60,7 @@ flowchart LR
 
 - A Mac with Apple Silicon, macOS 13 or later
 - Xcode Command Line Tools (`xcode-select --install`), which also provide Python 3
-- About 3 GB of free disk space for the voice converter and its base weights
+- About 4 GB of free disk space for the voice converter and its base weights
 - Headphones, if you want to use the monitor
 
 ## Install
