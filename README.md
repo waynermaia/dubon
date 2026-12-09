@@ -241,6 +241,11 @@ Most things are in the menu. The rest lives in `~/Library/Application Support/Du
 
 Logs are in `~/Library/Logs/Dubon/` (menu: **Show Logs**).
 
+Dubon starts the voice converter itself and runs it in the background. The converter normally
+opens a window of its own; Dubon swaps that window program for a stand-in that shows nothing
+and keeps the original next to it, with `.window` added to its name. Do not start the
+converter by hand.
+
 ## Limitations
 
 - **Latency is about one second.** Audio is converted in 0.4 s chunks and each chunk takes around 0.3 s on an M-series Mac. Fine for talking, noticeable in fast back-and-forth.

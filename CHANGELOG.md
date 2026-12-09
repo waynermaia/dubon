@@ -10,6 +10,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `AGENTS.md`: a step-by-step setup guide for AI coding agents, with a worked example for adding voices.
 
+### Fixed
+
+- The voice converter no longer opens a blank window called `voice-changer-native-client` on
+  a fresh install. It now runs in the background. Run `scripts/setup-converter.sh` again to
+  repair an existing install.
+- Several requests arriving while the converter was down could each start a copy of it.
+
 ## [0.1.0] - 2026-12-08
 
 First public release.

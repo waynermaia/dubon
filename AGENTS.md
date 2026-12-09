@@ -52,6 +52,24 @@ Notes:
 - The first start takes a few minutes while the converter downloads its base weights. The
   menu shows "Starting the voice converter…" meanwhile.
 
+## Everything runs in the background
+
+When the setup is done, the only thing the person should see is the Dubon icon in the menu
+bar. No window, no terminal that has to stay open.
+
+- **Start Dubon with `open -a Dubon` and nothing else.** It returns at once; the app starts
+  the engine, and the engine starts the voice converter. Both keep running on their own.
+- **Never start the voice converter yourself.** Do not run `startHttp.command` and do not
+  open `MMVCServerSIO.app`. Started by hand, the converter takes over your shell and stops
+  when that shell does, and Dubon may start a second copy next to it.
+- **Never run the engine in the foreground** (`python3 engine/dubon_engine.py`) as part of an
+  install. That is for developing Dubon, not for using it.
+- **The converter has a window of its own, and Dubon removes it.** `scripts/setup-converter.sh`
+  and the engine both swap the converter's window program for a stand-in that shows nothing.
+  If a blank window called `voice-changer-native-client` shows up anyway, see the table
+  below. Do not just close it and move on: the converter stops when that window closes.
+- To check that it worked, use the commands under "Verify", not a window.
+
 ## Verify
 
 The engine has a small local API. Use `--noproxy '*'` so a configured HTTP proxy does not
@@ -128,6 +146,7 @@ will pick up the converted voice.
 | Asked for microphone access again after a rebuild | The app is signed ad hoc, so each new build counts as a new app. | Allow it again. |
 | "Dubon Microphone" is not in the call app | Driver not installed, or the call app was already open when it was. | Run `scripts/install.sh` again, then restart the call app. |
 | Stuck on "Starting the voice converter…" | First start is still downloading weights, or the converter failed. | Read `~/Library/Application Support/Dubon/converter.log`. |
+| A blank window called `voice-changer-native-client` opens | The converter was started by hand, or set up by a version of Dubon that did not remove its window yet. | Update Dubon (`git pull`, `scripts/build.sh`, `scripts/install.sh`) and run `scripts/setup-converter.sh` again (it downloads nothing the second time). Then close that window: Dubon notices the converter stopped and starts it again within a minute, this time with no window. |
 | No voices in the menu | None were added. | See "Add voices" above. |
 | Voice sounds too low, too high or robotic | Pitch does not match the person's own voice. | Change **Pitch**, one or two steps at a time. |
 | Switching voice takes many seconds | That voice has a very large `.index`. | Add it again without `--index`. |
