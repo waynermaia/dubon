@@ -117,24 +117,25 @@ it with the command above.
 
 The recipe is the same for all of them:
 
-1. **Find a model.** Search the name plus `rvc` on [voice-models.com](https://voice-models.com),
-   [weights.gg](https://weights.gg) or [Hugging Face](https://huggingface.co/models?search=rvc).
-   Download the `.pth` file, and the `.index` if the page has one.
+1. **Find a model.** The links in the table open a search for that voice on
+   [voice-models.com](https://voice-models.com) and [Hugging Face](https://huggingface.co/models),
+   where most of them are published. Open the model page, download the `.pth` file, and the
+   `.index` if the page has one. Elsewhere, search the name plus `rvc`.
 2. **Add it.** `scripts/add-voice.py ~/Downloads/<file>.pth --index ~/Downloads/<file>.index --name "<Name>"`
    (drop `--index` when there is no `.index`). The voice appears in the menu a few seconds later.
 3. **Tune the pitch** in the menu until it sounds like that voice and not like you.
 
-| Voice | Search for | Sounds like |
+| Voice | Get the model | Sounds like |
 | --- | --- | --- |
-| <a id="voice-zeze"></a>**Zezé de Camargo** | `zeze de camargo rvc` | sertanejo, the duo years |
-| <a id="voice-goku"></a>**Goku** | `goku rvc`, `goku dublado rvc` | anime, the loud one |
-| <a id="voice-lula"></a>**Lula** | `lula rvc`, `lula presidente rvc` | a speech, not a call |
-| <a id="voice-gusttavo"></a>**Gusttavo Lima** | `gusttavo lima rvc` | sertanejo, the festival one |
-| <a id="voice-galvao"></a>**Galvão Bueno** | `galvao bueno rvc` | the last lap of a Grand Prix |
-| <a id="voice-chaves"></a>**Chaves** | `chaves rvc`, `el chavo rvc` | the TV series |
-| <a id="voice-silvio"></a>**Silvio Santos** | `silvio santos rvc` | Sunday television |
-| <a id="voice-morgan"></a>**Morgan Freeman** | `morgan freeman rvc` | every documentary |
-| <a id="voice-mj"></a>**Michael Jackson** | `michael jackson rvc` | the high voice, not the low one |
+| <a id="voice-zeze"></a>**Zezé de Camargo** | [voice-models.com](https://voice-models.com/?search=zeze+de+camargo) · [Hugging Face](https://huggingface.co/models?search=zeze+de+camargo+rvc) | sertanejo, the duo years |
+| <a id="voice-goku"></a>**Goku** | [voice-models.com](https://voice-models.com/?search=goku) · [Hugging Face](https://huggingface.co/models?search=goku+rvc) | anime, the loud one |
+| <a id="voice-lula"></a>**Lula** | [voice-models.com](https://voice-models.com/?search=lula) · [Hugging Face](https://huggingface.co/models?search=lula+rvc) | a speech, not a call |
+| <a id="voice-gusttavo"></a>**Gusttavo Lima** | [voice-models.com](https://voice-models.com/?search=gusttavo+lima) · [Hugging Face](https://huggingface.co/models?search=gusttavo+lima+rvc) | sertanejo, the festival one |
+| <a id="voice-galvao"></a>**Galvão Bueno** | [voice-models.com](https://voice-models.com/?search=galvao+bueno) · [Hugging Face](https://huggingface.co/models?search=galvao+bueno+rvc) | the last lap of a Grand Prix |
+| <a id="voice-chaves"></a>**Chaves** | [voice-models.com](https://voice-models.com/?search=chaves) · [Hugging Face](https://huggingface.co/models?search=chaves+rvc) | the TV series |
+| <a id="voice-silvio"></a>**Silvio Santos** | [voice-models.com](https://voice-models.com/?search=silvio+santos) · [Hugging Face](https://huggingface.co/models?search=silvio+santos+rvc) | Sunday television |
+| <a id="voice-morgan"></a>**Morgan Freeman** | [voice-models.com](https://voice-models.com/?search=morgan+freeman) · [Hugging Face](https://huggingface.co/models?search=morgan+freeman+rvc) | every documentary |
+| <a id="voice-mj"></a>**Michael Jackson** | [voice-models.com](https://voice-models.com/?search=michael+jackson) · [Hugging Face](https://huggingface.co/models?search=michael+jackson+rvc) | the high voice, not the low one |
 
 The names point at models made by other people, not endorsed copies: none of these people
 trained or approved them. Check the model page before downloading, and only use voices you have
