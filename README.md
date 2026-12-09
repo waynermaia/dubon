@@ -111,31 +111,107 @@ for which ones to add.
 
 ### Known voices
 
-Dubon ships no model, but most voices people ask for already exist as RVC models trained and
-published by other people. This is a map, not a download: pick a name, find a model for it, add
-it with the command above.
+Dubon ships no model. Most voices people ask for already exist as RVC models that other people
+trained and published, so this list points at them. The steps are the same for every voice, and
+an agent can run them:
 
-The recipe is the same for all of them:
+1. **Open the two links** for the voice: they are searches for that name on
+   [voice-models.com](https://voice-models.com) and [Hugging Face](https://huggingface.co/models).
+2. **Download the model.** Most model pages give a `.zip` with a `.pth` (the model) and often an
+   `.index`. Extract it wherever you like.
+3. **Run the command** shown under the voice, with the real path to the `.pth`. Drop `--index` if
+   there is no `.index`. The voice appears in the menu a few seconds later; tune **Pitch** until
+   it sounds like that voice and not like you.
 
-1. **Find a model.** The links in the table open a search for that voice on
-   [voice-models.com](https://voice-models.com) and [Hugging Face](https://huggingface.co/models),
-   where most of them are published. Open the model page, download the `.pth` file, and the
-   `.index` if the page has one. Elsewhere, search the name plus `rvc`.
-2. **Add it.** `scripts/add-voice.py ~/Downloads/<file>.pth --index ~/Downloads/<file>.index --name "<Name>"`
-   (drop `--index` when there is no `.index`). The voice appears in the menu a few seconds later.
-3. **Tune the pitch** in the menu until it sounds like that voice and not like you.
+<a id="voice-zeze"></a>
+#### Zezé de Camargo
 
-| Voice | Get the model | Sounds like |
-| --- | --- | --- |
-| <a id="voice-zeze"></a>**Zezé de Camargo** | [voice-models.com](https://voice-models.com/?search=zeze+de+camargo) · [Hugging Face](https://huggingface.co/models?search=zeze+de+camargo+rvc) | sertanejo, the duo years |
-| <a id="voice-goku"></a>**Goku** | [voice-models.com](https://voice-models.com/?search=goku) · [Hugging Face](https://huggingface.co/models?search=goku+rvc) | anime, the loud one |
-| <a id="voice-lula"></a>**Lula** | [voice-models.com](https://voice-models.com/?search=lula) · [Hugging Face](https://huggingface.co/models?search=lula+rvc) | a speech, not a call |
-| <a id="voice-gusttavo"></a>**Gusttavo Lima** | [voice-models.com](https://voice-models.com/?search=gusttavo+lima) · [Hugging Face](https://huggingface.co/models?search=gusttavo+lima+rvc) | sertanejo, the festival one |
-| <a id="voice-galvao"></a>**Galvão Bueno** | [voice-models.com](https://voice-models.com/?search=galvao+bueno) · [Hugging Face](https://huggingface.co/models?search=galvao+bueno+rvc) | the last lap of a Grand Prix |
-| <a id="voice-chaves"></a>**Chaves** | [voice-models.com](https://voice-models.com/?search=chaves) · [Hugging Face](https://huggingface.co/models?search=chaves+rvc) | the TV series |
-| <a id="voice-silvio"></a>**Silvio Santos** | [voice-models.com](https://voice-models.com/?search=silvio+santos) · [Hugging Face](https://huggingface.co/models?search=silvio+santos+rvc) | Sunday television |
-| <a id="voice-morgan"></a>**Morgan Freeman** | [voice-models.com](https://voice-models.com/?search=morgan+freeman) · [Hugging Face](https://huggingface.co/models?search=morgan+freeman+rvc) | every documentary |
-| <a id="voice-mj"></a>**Michael Jackson** | [voice-models.com](https://voice-models.com/?search=michael+jackson) · [Hugging Face](https://huggingface.co/models?search=michael+jackson+rvc) | the high voice, not the low one |
+sertanejo, the duo years. [voice-models.com](https://voice-models.com/?search=zeze+de+camargo) ·
+[Hugging Face](https://huggingface.co/models?search=zeze+de+camargo+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/zeze-de-camargo.pth --index ~/Downloads/zeze-de-camargo.index --name "Zezé de Camargo"
+```
+
+<a id="voice-goku"></a>
+#### Goku
+
+anime, the loud one. [voice-models.com](https://voice-models.com/?search=goku) ·
+[Hugging Face](https://huggingface.co/models?search=goku+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/goku.pth --index ~/Downloads/goku.index --name "Goku"
+```
+
+<a id="voice-lula"></a>
+#### Lula
+
+a speech, not a call. [voice-models.com](https://voice-models.com/?search=lula) ·
+[Hugging Face](https://huggingface.co/models?search=lula+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/lula.pth --index ~/Downloads/lula.index --name "Lula"
+```
+
+<a id="voice-gusttavo"></a>
+#### Gusttavo Lima
+
+sertanejo, the festival one. [voice-models.com](https://voice-models.com/?search=gusttavo+lima) ·
+[Hugging Face](https://huggingface.co/models?search=gusttavo+lima+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/gusttavo-lima.pth --index ~/Downloads/gusttavo-lima.index --name "Gusttavo Lima"
+```
+
+<a id="voice-galvao"></a>
+#### Galvão Bueno
+
+the last lap of a Grand Prix. [voice-models.com](https://voice-models.com/?search=galvao+bueno) ·
+[Hugging Face](https://huggingface.co/models?search=galvao+bueno+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/galvao-bueno.pth --index ~/Downloads/galvao-bueno.index --name "Galvão Bueno"
+```
+
+<a id="voice-chaves"></a>
+#### Chaves
+
+the TV series. [voice-models.com](https://voice-models.com/?search=chaves) ·
+[Hugging Face](https://huggingface.co/models?search=chaves+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/chaves.pth --index ~/Downloads/chaves.index --name "Chaves"
+```
+
+<a id="voice-silvio"></a>
+#### Silvio Santos
+
+Sunday television. [voice-models.com](https://voice-models.com/?search=silvio+santos) ·
+[Hugging Face](https://huggingface.co/models?search=silvio+santos+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/silvio-santos.pth --index ~/Downloads/silvio-santos.index --name "Silvio Santos"
+```
+
+<a id="voice-morgan"></a>
+#### Morgan Freeman
+
+every documentary. [voice-models.com](https://voice-models.com/?search=morgan+freeman) ·
+[Hugging Face](https://huggingface.co/models?search=morgan+freeman+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/morgan-freeman.pth --index ~/Downloads/morgan-freeman.index --name "Morgan Freeman"
+```
+
+<a id="voice-mj"></a>
+#### Michael Jackson
+
+the high voice, not the low one. [voice-models.com](https://voice-models.com/?search=michael+jackson) ·
+[Hugging Face](https://huggingface.co/models?search=michael+jackson+rvc)
+
+```sh
+scripts/add-voice.py ~/Downloads/michael-jackson.pth --index ~/Downloads/michael-jackson.index --name "Michael Jackson"
+```
 
 The names point at models made by other people, not endorsed copies: none of these people
 trained or approved them. Check the model page before downloading, and only use voices you have
