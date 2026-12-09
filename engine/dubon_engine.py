@@ -147,11 +147,19 @@ def hide_converter_window(d):
         return None
 
 
+CONVERTER_START = threading.Lock()    # two requests at once must not start two converters
+
+
 def ensure_converter(cfg):
     """URL of the running converter, starting it if needed."""
     url = find_converter(cfg)
     if url:
         return url
+    with CONVERTER_START:
+        return find_converter(cfg) or start_converter(cfg)   # another request may have started it meanwhile
+
+
+def start_converter(cfg):
     d = os.path.expanduser(cfg["converter_dir"])
     script = os.path.join(d, "startHttp.command")
     if not os.path.exists(script):
